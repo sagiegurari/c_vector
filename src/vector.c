@@ -172,6 +172,12 @@ void **vector_to_array(struct Vector *vector)
   }
 
   void **buffer = malloc((vector->size + 1) * sizeof(void *));
+
+  if (buffer == NULL)
+  {
+    return(NULL);
+  }
+
   buffer[vector->size] = 0;
 
   for (size_t index = 0; index < vector->size; index++)
@@ -346,7 +352,6 @@ static bool _vector_clear(struct Vector *vector)
   vector->buffer = malloc((vector->capacity + 1) * sizeof(void *));
   if (vector->buffer == NULL)
   {
-    vector_release(vector);
     return(false);
   }
 
@@ -394,8 +399,15 @@ static bool _vector_set_capacity(struct Vector *vector, const size_t size)
 
   size_t old_capacity = vector->capacity;
 
+  void **new_buffer = realloc(vector->buffer, (size + 1) * sizeof(void *));
+
+  if (new_buffer == NULL)
+  {
+    return(false);
+  }
+
   vector->capacity = size;
-  vector->buffer   = realloc(vector->buffer, (vector->capacity + 1) * sizeof(void *));
+  vector->buffer   = new_buffer;
 
   for (size_t index = old_capacity; index < vector->capacity; index++)
   {
