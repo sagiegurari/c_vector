@@ -2,7 +2,7 @@
 #include <stdio.h>
 
 
-int main()
+int main(void)
 {
   // create new vector which can auto grow as needed.
   // Can also specify initial size and if allowed to resize using
