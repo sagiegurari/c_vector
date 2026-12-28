@@ -2,7 +2,7 @@
 #include "vector.h"
 
 
-void test_impl()
+void test_impl(void)
 {
   struct Vector *vector = vector_new_with_options(50, true);
 
@@ -15,7 +15,7 @@ void test_impl()
 }
 
 
-int main()
+int main(void)
 {
   test_run(test_impl);
 }

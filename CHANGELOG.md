@@ -1,5 +1,11 @@
 ## CHANGELOG
 
+### v0.1.3 (2026-12-28)
+
+* Require CMake 3.16
+* Update GitHub Actions (checkout v4, CodeQL v3)
+* Fix realloc failure handling, unchecked malloc in vector_to_array, double free on allocation failure
+
 ### v0.1.2 (2022-10-25)
 
 * Handle null vector as input
