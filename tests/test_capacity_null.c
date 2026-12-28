@@ -2,7 +2,7 @@
 #include "vector.h"
 
 
-void test_impl()
+void test_impl(void)
 {
   assert_num_equal(vector_capacity(NULL), 0);
 }

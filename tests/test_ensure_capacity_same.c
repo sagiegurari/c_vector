@@ -2,7 +2,7 @@
 #include "vector.h"
 
 
-void test_impl()
+void test_impl(void)
 {
   struct Vector *vector = vector_new();
 
